@@ -1,5 +1,3 @@
-# Project Roadmap
-
 ## 2.0
 * Multiple Challenges
 * Location Based Challenge Search
