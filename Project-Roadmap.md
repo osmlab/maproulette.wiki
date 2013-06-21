@@ -10,3 +10,9 @@
 * Challenge "Templates/Types"
 * Review Challenges
 * Preliminary Translation support
+* Initial Test Coverage
+
+## 2.2
+* 100% Test Coverage
+* Translations available in all UI elements
+* Initial language selection code
