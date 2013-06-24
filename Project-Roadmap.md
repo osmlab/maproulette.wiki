@@ -11,6 +11,7 @@
 * Review Challenges
 * Preliminary Translation support
 * Initial Test Coverage
+* Challenge Wiki Pages
 
 ## 2.2
 * 100% Test Coverage
