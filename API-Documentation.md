@@ -28,7 +28,7 @@ Get a specific task identified by `task_id` for the challenge identified by `cha
 
 Parameters:
 
-* `near=lon|lat` Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
+* `near=lon|lat` _optional_ Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
 
 ***
 
