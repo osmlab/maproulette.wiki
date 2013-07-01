@@ -4,6 +4,8 @@ This API is used by the web front end.
 
 You need to be logged in for all API calls except the first one. 
 
+***
+
 `GET /api/challenges` 
 
 Get challenges, either one at a time, or as a list.
