@@ -1,3 +1,7 @@
+# Client API
+
+This API is used by the web front end. 
+
 You need to be logged in for all API calls except the first one. 
 
 `GET /api/challenges` 
@@ -39,3 +43,7 @@ Get user preferences
 `PUT /api/user/preferences/<key>` - 
 
 Update user preference identified by `key`
+
+# Challenge API
+
+This API is used by Challenge providers to define and update challenges and their task queue.
