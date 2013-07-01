@@ -8,6 +8,11 @@ You need to be logged in for all API calls except the first one.
 
 Get challenges, either one at a time, or as a list.
 
+Parameters (all are optional):
+
+* `contains=lon|lat` Return only challenges whose bounding polygon contains the point `(lon, lat)`. This will not return any 'global' challenges (that do not have bounding polygons defined).
+* `difficulty=[1|2|3]` Return only challenges that are of a certain difficulty level, where 1 = easy, 2 = medium and 3 = hard.
+
 ***
 
 `GET /api/challenges/<challenge_id>/meta` 
@@ -26,9 +31,9 @@ Statistics about a challenge identified by `challenge_id`
 
 Get a specific task identified by `task_id` for the challenge identified by `challenge_id`
 
-Parameters:
+Parameters (all are optional):
 
-* `near=lon|lat` _optional_ Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
+* `near=lon|lat` Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
 
 ***
 
