@@ -1,4 +1,4 @@
-# Client API
+## Client API
 
 This API is used by the web front end. 
 
@@ -26,6 +26,10 @@ Statistics about a challenge identified by `challenge_id`
 
 Get a specific task identified by `task_id` for the challenge identified by `challenge_id`
 
+Parameters:
+
+* `near=lon|lat` Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
+
 ***
 
 `PUT /api/challenges/<challenge_id>/tasks/<task_id>` 
@@ -44,6 +48,6 @@ Get user preferences
 
 Update user preference identified by `key`
 
-# Challenge API
+## Challenge API
 
 This API is used by Challenge providers to define and update challenges and their task queue.
