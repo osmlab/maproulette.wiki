@@ -29,19 +29,33 @@ Statistics about a challenge identified by `challenge_id`
 
 ***
 
-`GET /api/c/challenges/<challenge_id>/tasks/<task_id>` 
+`GET /api/c/challenges/<challenge_id>/tasks`
 
-Get a specific task identified by `task_id` for the challenge identified by `challenge_id`
+Return tasks for the challenge specified by `challenge_id`
 
 Parameters (all are optional):
 
-* `near=lon|lat` Get a challenge within a certain buffer (defined as `NEARBUFFER` in `maproulette.cfg`) of the point `(lon, lat)`. Note that all 'distances' are in degrees.
+* `near=lon|lat` Get challenges within a certain buffer (defined as
+  `NEARBUFFER` in `maproulette.cfg`) of the point `lon|lat`). Note
+  that all 'distances' are in degrees
+
+* `num=#` The number of tasks to return (defaults to 1)
+
+* `assign={0|1}` To assign the task to a user or not. Defaults to 1
+  (True)
 
 ***
 
-`PUT /api/c/challenges/<challenge_id>/tasks/<task_id>` 
+`GET /api/c/challenges/<challenge_id>/tasks/<task_id>` 
 
-Update the task identified by `task_id` for the challenge identified by `challenge_id`
+Get a specific task identified by `task_id` for the challenge
+identified by `challenge_id`
+ 
+***
+
+`POST /api/c/challenges/<challenge_id>/tasks/<task_id>` 
+
+Update the task identified by `task_id` for the challenge identified by `challenge_id`.
 
 ## Challenge API
 
