@@ -17,21 +17,21 @@ Parameters (all are optional):
 
 ***
 
-`GET /api/c/challenges/<challenge_id>` 
+`GET /api/c/challenges/<slug>` 
 
-Metadata on a challenge identified by `challenge_id`
-
-***
-
-`GET /api/c/challenges/<challenge_id>/stats` 
-
-Statistics about a challenge identified by `challenge_id`
+Metadata on a challenge identified by `slug`
 
 ***
 
-`GET /api/c/challenges/<challenge_id>/tasks`
+`GET /api/c/challenges/<slug>/stats` 
 
-Return tasks for the challenge specified by `challenge_id`
+Statistics about a challenge identified by `slug`
+
+***
+
+`GET /api/c/challenges/<slug>/tasks`
+
+Return tasks for the challenge identified by `slug`
 
 Parameters (all are optional):
 
@@ -46,16 +46,16 @@ Parameters (all are optional):
 
 ***
 
-`GET /api/c/challenges/<challenge_id>/tasks/<task_id>` 
+`GET /api/c/challenges/<slug>/tasks/<task_id>` 
 
 Get a specific task identified by `task_id` for the challenge
-identified by `challenge_id`
+identified by `slug`
  
 ***
 
-`POST /api/c/challenges/<challenge_id>/tasks/<task_id>` 
+`POST /api/c/challenges/<slug>/tasks/<task_id>` 
 
-Update the task identified by `task_id` for the challenge identified by `challenge_id`.
+Update the task identified by `task_id` for the challenge identified by `slug`.
 
 ## Challenge API
 
