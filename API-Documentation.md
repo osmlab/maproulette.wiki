@@ -6,7 +6,7 @@ You need to be logged in for all API calls except the first one.
 
 ***
 
-`GET /api/c/challenges` 
+`GET /api/client/challenges` 
 
 Get challenges, either one at a time, or as a list.
 
@@ -17,19 +17,19 @@ Parameters (all are optional):
 
 ***
 
-`GET /api/c/challenges/<slug>` 
+`GET /api/client/challenges/<slug>` 
 
 Metadata on a challenge identified by `slug`
 
 ***
 
-`GET /api/c/challenges/<slug>/stats` 
+`GET /api/client/challenges/<slug>/stats` 
 
 Statistics about a challenge identified by `slug`
 
 ***
 
-`GET /api/c/challenges/<slug>/tasks`
+`GET /api/client/challenges/<slug>/tasks`
 
 Return tasks for the challenge identified by `slug`
 
@@ -46,14 +46,14 @@ Parameters (all are optional):
 
 ***
 
-`GET /api/c/challenges/<slug>/tasks/<task_id>` 
+`GET /api/client/challenges/<slug>/tasks/<task_id>` 
 
 Get a specific task identified by `task_id` for the challenge
 identified by `slug`
  
 ***
 
-`POST /api/c/challenges/<slug>/tasks/<task_id>` 
+`POST /api/client/challenges/<slug>/tasks/<task_id>` 
 
 Update the task identified by `task_id` for the challenge identified by `slug`.
 
