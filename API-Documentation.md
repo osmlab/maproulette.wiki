@@ -2,13 +2,15 @@
 
 This API is used by the web front end. 
 
-You need to be logged in for all API calls except the first one. 
+You need to be authenticated against the OSM OAuth interface for all API calls except the first one. 
+
+All GET calls return JSON, or GeoJSON if the response is geo.
 
 ***
 
-`GET /api/client/challenges` 
+`GET /api/challenges` 
 
-Get challenges, either one at a time, or as a list.
+Get a list of available challenges.
 
 Parameters (all are optional):
 
@@ -17,21 +19,27 @@ Parameters (all are optional):
 
 ***
 
-`GET /api/client/challenges/<slug>` 
+`GET /api/challenge/<slug>`
 
 Metadata on a challenge identified by `slug`
 
 ***
 
-`GET /api/client/challenges/<slug>/stats` 
+`GET /api/challenge/<slug>/stats` 
 
 Statistics about a challenge identified by `slug`
 
 ***
 
-`GET /api/client/challenges/<slug>/tasks`
+`GET /api/challenge/<slug>/polygon` 
 
-Return tasks for the challenge identified by `slug`
+Get the polygon for the challenge identified by `slug`. The polygon identifies the spatial extent of the challenge. Returns the entire world unless the challenge provider supplied a different extent.
+
+***
+
+`GET /api/challenges/<slug>/task`
+
+Return a (random) task for the challenge identified by `slug`
 
 Parameters (all are optional):
 
@@ -39,23 +47,30 @@ Parameters (all are optional):
   `NEARBUFFER` in `maproulette.cfg`) of the point `lon|lat`). Note
   that all 'distances' are in degrees
 
-* `num=#` The number of tasks to return (defaults to 1)
-
 * `assign={0|1}` To assign the task to a user or not. Defaults to 1
   (True)
 
 ***
 
-`GET /api/client/challenges/<slug>/tasks/<task_id>` 
+`GET /api/challenge/<slug>/task/<task_identifier>` 
 
-Get a specific task identified by `task_id` for the challenge
+Get a specific task identified by `task_identifier` for the challenge
 identified by `slug`
  
 ***
 
-`POST /api/client/challenges/<slug>/tasks/<task_id>` 
+`POST /api/challenge/<slug>/task/<task_identifier>` 
 
 Update the task identified by `task_id` for the challenge identified by `slug`.
+
+FIXME what is the payload?
+
+***
+
+`GET /api/challenge/<slug>/task/<task_identifier>/geometries` 
+
+Get the geometries involved with the task identified by `task_identifier` for the challenge
+identified by `slug`. 
 
 ## Challenge API
 
