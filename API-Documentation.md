@@ -7,6 +7,7 @@ You need to be authenticated against the OSM OAuth interface for all API calls.
 All GET calls return JSON, or GeoJSON if the response is geo.
 
 ***
+### List Challenges
 
 `GET /api/challenges` 
 
@@ -20,7 +21,7 @@ Parameters (all are optional):
 * `difficulty=[1|2|3]` Return only challenges that are of a certain difficulty level, where 1 = easy, 2 = medium and 3 = hard.
 * `all=true` Force return all challenges, regardless whether they are local or not.
 
-### Example response
+#### Example response
 
     [
       {
@@ -38,28 +39,86 @@ Parameters (all are optional):
     ]
 
 ***
+### Get Challenge Details
 
 `GET /api/challenge/<slug>`
 
 Metadata on a challenge identified by `slug`
 
+#### Example Response
+
+    {
+      "description": "This describes the fifth test challenge in more detail",
+      "done_dlg": {
+        "buttons": "",
+        "text": "This area is being loaded in your editor. Did you fix it?"
+      },
+      "instruction": "Five score years ago, a great American, in whose....",
+      "difficulty": 1,
+      "active": true,
+      "blurb": "This is the fifth test challenge",
+      "help": "Four score and seven years ago our fathers..."
+    }
+
 ***
+### Get Challenge Statistics
 
 `GET /api/challenge/<slug>/stats` 
 
 Statistics about a challenge identified by `slug`
 
+#### Example Response
+
+    {
+      "available": 99,
+      "total": 100
+    }
+
+
 ***
+### Get Challenge Polygon
 
 `GET /api/challenge/<slug>/polygon` 
 
 Get the polygon for the challenge identified by `slug`. The polygon identifies the spatial extent of the challenge. Returns the entire world unless the challenge provider supplied a different extent.
 
+#### Example Response
+
+    {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -87.0,
+             20.0
+          ],
+           [
+            -87.0,
+             21.0
+          ],
+           [
+            -88.0,
+             21.0
+          ],
+           [
+            -88.0,
+             20.0
+          ],
+           [
+            -87.0,
+             20.0
+          ]
+        ]
+      ]
+    }
+
+
 ***
+### Get a random task for a challenge
 
 `GET /api/challenges/<slug>/task`
 
-Return a (random) task for the challenge identified by `slug`
+Return a (random) task and its basic information for the challenge identified by `slug`
 
 Parameters (all are optional):
 
@@ -70,14 +129,33 @@ Parameters (all are optional):
 * `assign={0|1}` To assign the task to a user or not. Defaults to 1
   (True)
 
+#### Example Response
+
+    {
+      "text": "never forget that can be have devotion shall portion the of that which It as",
+      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
+      "location": "-87.1990711924|20.2659097328"
+    }
+
+
 ***
+### Get basic information for a specific task
 
 `GET /api/challenge/<slug>/task/<task_identifier>` 
 
-Get a specific task identified by `task_identifier` for the challenge
+Get a task and its detailed information identified by `task_identifier` for the challenge
 identified by `slug`
- 
+
+#### Example Response
+
+    {
+      "text": "never forget that can be have devotion shall portion the of that which It as",
+      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
+      "location": "-87.1990711924|20.2659097328"
+    }
+
 ***
+### Update a task
 
 `POST /api/challenge/<slug>/task/<task_identifier>` 
 
@@ -86,11 +164,55 @@ Update the task identified by `task_id` for the challenge identified by `slug`.
 FIXME what is the payload?
 
 ***
+### Get the geometries for a task
 
 `GET /api/challenge/<slug>/task/<task_identifier>/geometries` 
 
-Get the geometries involved with the task identified by `task_identifier` for the challenge
-identified by `slug`. 
+Get the geometries and their properties involved with the task identified by `task_identifier` for the challenge identified by `slug`. 
+
+#### Example Response
+
+    {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -87.199071192396,
+              20.26590973278159
+            ]
+          },
+          "type": "Feature",
+          "id": null,
+          "properties": {
+            "selected": true,
+            "osmid": 326623386
+          }
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -87.199071192396,
+                20.26590973278159
+              ],
+              [
+                -87.19496891502735,
+                20.272784574293198
+              ]
+            ]
+          },
+          "type": "Feature",
+          "id": null,
+          "properties": {
+            "selected": true,
+            "osmid": 761469003
+          }
+        }
+      ]
+    }
 
 ## Challenge API
 
