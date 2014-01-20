@@ -76,6 +76,23 @@ Statistics about a challenge identified by `slug`
 
 
 ***
+### Get Task Statuses for a Challenge
+
+`GET /api/challenge/<slug>/tasks` 
+
+Gets the current status for all Tasks in the Challenge identified by `slug`
+
+#### Example Response
+
+    {
+      "available": 99,
+      "total": 100
+    }
+
+
+
+
+***
 ### Get Challenge Polygon
 
 `GET /api/challenge/<slug>/polygon` 
