@@ -76,7 +76,7 @@ Statistics about a challenge identified by `slug`
 
 
 ***
-### Get Task Statuses for a Challenge
+### Bulk List Task Statuses 
 
 `GET /api/challenge/<slug>/tasks` 
 
@@ -84,13 +84,24 @@ Gets the current status for all Tasks in the Challenge identified by `slug`
 
 #### Example Response
 
-    {
-      "available": 99,
-      "total": 100
-    }
-
-
-
+   [
+      {
+         "status":"created",
+         "identifier":"fc295c3e-c717-4f3f-9bed-478f3ca91822"
+      },
+      {
+         "status":"created",
+         "identifier":"abd15516-3067-48e0-b250-aedbbd864a84"
+      },
+      {
+         "status":"created",
+         "identifier":"a1fe42a1-4d34-4577-a163-3f44e6041087"
+      },
+      {
+         "status":"created",
+         "identifier":"e8e9615d-7e28-4241-bab0-4383beca423e"
+      }
+   ]
 
 ***
 ### Get Challenge Polygon
