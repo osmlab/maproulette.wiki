@@ -84,7 +84,7 @@ Gets the current status for all Tasks in the Challenge identified by `slug`
 
 #### Example Response
 
-   [
+    [
       {
          "status":"created",
          "identifier":"fc295c3e-c717-4f3f-9bed-478f3ca91822"
@@ -101,7 +101,7 @@ Gets the current status for all Tasks in the Challenge identified by `slug`
          "status":"created",
          "identifier":"e8e9615d-7e28-4241-bab0-4383beca423e"
       }
-   ]
+    ]
 
 ***
 ### Get Challenge Polygon
