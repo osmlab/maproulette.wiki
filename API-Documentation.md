@@ -74,35 +74,6 @@ Statistics about a challenge identified by `slug`
       "total": 100
     }
 
-
-***
-### Bulk List Task Statuses 
-
-`GET /api/challenge/<slug>/tasks` 
-
-Gets the current status for all Tasks in the Challenge identified by `slug`
-
-#### Example Response
-
-    [
-      {
-         "status":"created",
-         "identifier":"fc295c3e-c717-4f3f-9bed-478f3ca91822"
-      },
-      {
-         "status":"created",
-         "identifier":"abd15516-3067-48e0-b250-aedbbd864a84"
-      },
-      {
-         "status":"created",
-         "identifier":"a1fe42a1-4d34-4577-a163-3f44e6041087"
-      },
-      {
-         "status":"created",
-         "identifier":"e8e9615d-7e28-4241-bab0-4383beca423e"
-      }
-    ]
-
 ***
 ### Get Challenge Polygon
 
@@ -242,6 +213,50 @@ Get the geometries and their properties involved with the task identified by `ta
       ]
     }
 
-## Challenge API
+## Challenge Administration API
 
-This API is used by Challenge providers to define and update challenges and their task queue.
+This API is used by Challenge providers to update their challenges and their task queue.
+
+***
+### Bulk List Task Statuses 
+
+`GET /api/admin/challenge/<slug>/tasks` 
+
+Gets the current status for all Tasks in the Challenge identified by `slug`
+
+#### Example Response
+
+    [
+      {
+         "status":"created",
+         "identifier":"fc295c3e-c717-4f3f-9bed-478f3ca91822"
+      },
+      {
+         "status":"created",
+         "identifier":"abd15516-3067-48e0-b250-aedbbd864a84"
+      },
+      {
+         "status":"created",
+         "identifier":"a1fe42a1-4d34-4577-a163-3f44e6041087"
+      },
+      {
+         "status":"created",
+         "identifier":"e8e9615d-7e28-4241-bab0-4383beca423e"
+      }
+    ]
+
+***
+### Update a single task 
+
+`POST /api/admin/challenge/<slug>/task/<task_identifier>` 
+
+Updates the properties of a single task, or creates it if it does not exist
+
+#### Payload
+
+*** 
+### Bulk Update Tasks
+
+`POST /api/admin/challenge/<slug>/tasks` 
+
+Updates or creates tasks in bulk. The tasks will be created if they do not exist.
