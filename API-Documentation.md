@@ -258,18 +258,23 @@ The payload for this endpoint is a JSON representation of the new or updated tas
 
 For an existing task, there are no required properties, so in theory you could supply {} and the task would just be touched.
 
-For a new task, task geometries must be supplied, the rest is optional.
+For a new task, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself as a hex-encoded WKB string, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object:
     
     { 
       "geometries" : [
         {
           "osmid" : 123456789
-          "geom"  : "\x0101000000c8080b27b7a145c01338ad3003194040"
+          "geom"  : "0101000000c8080b27b7a145c01338ad3003194040"
 
         }
         ...
-      ]
+      ],
+      ...
     }
+
+The other properties that can be set on a task are: 
+
+* **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
 
 *** 
 ### Bulk Update Tasks
