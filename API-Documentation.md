@@ -246,13 +246,30 @@ Gets the current status for all Tasks in the Challenge identified by `slug`
     ]
 
 ***
-### Update a single task 
+### Update a task 
 
-`POST /api/admin/challenge/<slug>/task/<task_identifier>` 
+`PUT /api/admin/challenge/<slug>/task/<task_identifier>` 
 
 Updates the properties of a single task, or creates it if it does not exist
 
 #### Payload
+
+The payload for this endpoint is a JSON representation of the new or updated task with its (updated) properties.
+
+For an existing task, there are no required properties, so in theory you could supply {} and the task would just be touched.
+
+For a new task, task geometries must be supplied, the rest is optional.
+    
+    { 
+      "geometries" : [
+        {
+          "osmid" : 123456789
+          "geom"  : "\x0101000000c8080b27b7a145c01338ad3003194040"
+
+        }
+        ...
+      ]
+    }
 
 *** 
 ### Bulk Update Tasks
