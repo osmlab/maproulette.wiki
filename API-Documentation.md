@@ -258,7 +258,9 @@ The payload for this endpoint is a JSON representation of the new or updated tas
 
 For an existing task, there are no required properties, so in theory you could supply {} and the task would just be touched.
 
-For a new task, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself as a hex-encoded WKB string, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object:
+For a new task, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object. The geometry can be supplied as a hex encoded WKB object (see below) or as a nested GeoJSON serialization. To enable GeoJSON parsing, tack `?geoformat=geojson` onto the URL.
+
+With geometries as WKB:
     
     { 
       "geometries" : [
@@ -267,6 +269,25 @@ For a new task, task geometries must be supplied, the rest is optional. The task
           "geom"  : "0101000000c8080b27b7a145c01338ad3003194040"
 
         }
+        ...
+      ],
+      ...
+    }
+
+With geometries as GeoJSON:
+
+    { 
+    "geometries":[
+         {
+            "osmid":12345,
+            "geom":{
+               "type":"Point",
+               "coordinates":[
+                  -41.4710170873565,
+                  31.235521774136
+               ]
+            }
+         }
         ...
       ],
       ...
