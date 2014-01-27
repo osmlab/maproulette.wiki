@@ -277,29 +277,23 @@ With geometries as WKB:
 With geometries as GeoJSON:
 
     { 
-    "geometries":[
-         {
-            "osmid":12345,
-            "geom":{
-               "type":"Point",
-               "coordinates":[
-                  -41.4710170873565,
-                  31.235521774136
-               ]
-            }
+    "instruction" : "This is a hard task!"
+    "geometries" : [
+       {
+         "osmid":12345,
+         "geom":{
+           "type":"Point",
+           "coordinates":[
+             -41.4710170873565,
+             31.235521774136
+           ]
          }
-        ...
-      ],
-      ...
+       },
+       ...
+     ],
+     ...
     }
 
 The other properties that can be set on a task are: 
 
 * **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
-
-*** 
-### Bulk Update Tasks
-
-`POST /api/admin/challenge/<slug>/tasks` 
-
-Updates or creates tasks in bulk. The tasks will be created if they do not exist.
