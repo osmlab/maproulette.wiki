@@ -266,7 +266,7 @@ With geometries as WKB:
       "geometries" : [
         {
           "osmid" : 123456789
-          "geom"  : "0101000000c8080b27b7a145c01338ad3003194040"
+          "geometry"  : "0101000000c8080b27b7a145c01338ad3003194040"
 
         }
         ...
@@ -281,7 +281,7 @@ With geometries as GeoJSON:
     "geometries" : [
        {
          "osmid":12345,
-         "geom":{
+         "geometry":{
            "type":"Point",
            "coordinates":[
              -41.4710170873565,
