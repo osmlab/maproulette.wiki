@@ -263,12 +263,13 @@ For a new task, task geometries must be supplied, the rest is optional. The task
 With geometries as WKB:
     
     { 
+      "instruction" : "This is a hard task!"
       "geometries" : [
         {
           "osmid" : 123456789
           "geometry"  : "0101000000c8080b27b7a145c01338ad3003194040"
 
-        }
+        },
         ...
       ],
       ...
@@ -277,21 +278,21 @@ With geometries as WKB:
 With geometries as GeoJSON:
 
     { 
-    "instruction" : "This is a hard task!"
-    "geometries" : [
-       {
-         "osmid":12345,
-         "geometry":{
-           "type":"Point",
-           "coordinates":[
-             -41.4710170873565,
-             31.235521774136
-           ]
-         }
-       },
-       ...
-     ],
-     ...
+      "instruction" : "This is a hard task!"
+      "geometries" : [
+        {
+          "osmid":12345,
+          "geometry":{
+            "type":"Point",
+            "coordinates":[
+              -41.4710170873565,
+              31.235521774136
+            ]
+          }
+        },
+        ...
+      ],
+      ...
     }
 
 The other properties that can be set on a task are: 
