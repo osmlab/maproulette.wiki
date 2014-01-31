@@ -224,6 +224,13 @@ This API is used by Challenge providers to update their challenges and their tas
 
 Gets the current status for all Tasks in the Challenge identified by `slug`
 
+Common statuses are:
+* **created** - The task is created. This is set by default when a new task is created, no need to set it explicitly. _This status can only be set from within MapRoulette_
+* **fixed** - The task has been fixed by a MapRoulette user. _This status can only be set from within MapRoulette_
+* **falsepositive** - The task has been marked as a false positive by a MapRoulette user. _This status can only be set from within MapRoulette_
+* **skipped** - The task has been skipped (looked at, but not fixed) by a MapRoulette user. _This status can only be set from within MapRoulette_
+* **closed** - The task has been closed because the problem disappeared outside of MapRoulette. 
+
 #### Example Response
 
     [
@@ -256,47 +263,48 @@ Updates the properties of a single task, or creates it if it does not exist
 
 The payload for this endpoint is a JSON representation of the new or updated task with its (updated) properties.
 
-For an existing task, there are no required properties, so in theory you could supply {} and the task would just be touched.
+The  properties that can be set on a task are: 
 
-For a new task, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object. The geometry can be supplied as a hex encoded WKB object (see below) or as a nested GeoJSON serialization. To enable GeoJSON parsing, tack `?geoformat=geojson` onto the URL.
+* **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid
+* **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
+* ** status** - The task status. The only status that can be set outside of MapRoulette is `closed`.
+
+
+For an **existing task**, there are no required properties, so in theory you could supply {} and the task would just be touched.
+
+For a **new task**, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object. The geometry can be supplied as a hex encoded WKB object (see below) or as a nested GeoJSON serialization. To enable GeoJSON parsing, tack `?geoformat=geojson` onto the URL.
 
 Note that there is no bulk update / insert endpoint for now. 
 
-With geometries as WKB:
-    
-    { 
-      "instruction" : "This is a hard task!"
-      "geometries" : [
-        {
-          "osmid" : 123456789
-          "geometry"  : "0101000000c8080b27b7a145c01338ad3003194040"
+#### Examples
 
-        },
-        ...
-      ],
-      ...
-    }
-
-With geometries as GeoJSON:
+This would be a typical payload for a new task being created, including a custom instruction:
 
     { 
       "instruction" : "This is a hard task!"
-      "geometries" : [
-        {
-          "osmid":12345,
-          "geometry":{
-            "type":"Point",
-            "coordinates":[
-              -41.4710170873565,
-              31.235521774136
-            ]
+      "geometries" : {
+        "type": "FeatureCollection",
+        "features": [
+          { "type": "Feature",
+            "geometry": 
+            { "type": "Point", 
+              "coordinates": [-41.4710170873565, 31.235521774136]},
+              "properties": {"osmid": 12345}
+            }
+          },
+          { "type": "Feature",
+            "geometry": 
+            { "type": "LineString", 
+              "coordinates": [[-88.72199, 30.39396], [-88.72135, 30.39395], [-88.72125, 30.3939]]
+              "properties": {"osmid": 23456}
+            }
           }
-        },
-        ...
-      ],
-      ...
+        ]
+      }
     }
 
-The other properties that can be set on a task are: 
+This would be the payload for closing a task because the problem no longer exists:
 
-* **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
+    { 
+      "status" : "closed"
+    }
