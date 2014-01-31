@@ -281,23 +281,23 @@ Note that there is no bulk update / insert endpoint for now. Use [HTTP pipelinin
 This would be a typical payload for a new task being created, including a custom instruction:
 
     { 
-      "instruction" : "This is a hard task!"
+      "instruction" : "This is a hard task!",
       "geometries" : {
         "type": "FeatureCollection",
         "features": [
           { "type": "Feature",
             "geometry": 
             { "type": "Point", 
-              "coordinates": [-41.4710170873565, 31.235521774136]},
-              "properties": {"osmid": 12345}
-            }
+              "coordinates": [-41.4710170873565, 31.235521774136]
+            },
+            "properties": {"osmid": 12345}
           },
           { "type": "Feature",
             "geometry": 
             { "type": "LineString", 
               "coordinates": [[-88.72199, 30.39396], [-88.72135, 30.39395], [-88.72125, 30.3939]]
-              "properties": {"osmid": 23456}
-            }
+            },
+            "properties": {"osmid": 23456}
           }
         ]
       }
