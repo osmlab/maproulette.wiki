@@ -265,9 +265,9 @@ The payload for this endpoint is a JSON representation of the new or updated tas
 
 The  properties that can be set on a task are: 
 
-* **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid
+* **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid` property.
 * **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
-* ** status** - The task status. The only status that can be set outside of MapRoulette is `closed`.
+* **status** - The task status. The only status that can be set outside of MapRoulette is `closed`.
 
 
 For an **existing task**, there are no required properties, so in theory you could supply {} and the task would just be touched.
