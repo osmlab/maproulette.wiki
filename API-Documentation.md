@@ -274,7 +274,7 @@ For an **existing task**, there are no required properties, so in theory you cou
 
 For a **new task**, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object. The geometry can be supplied as a hex encoded WKB object (see below) or as a nested GeoJSON serialization. To enable GeoJSON parsing, tack `?geoformat=geojson` onto the URL.
 
-Note that there is no bulk update / insert endpoint for now. 
+Note that there is no bulk update / insert endpoint for now. Use [HTTP pipelining](http://en.wikipedia.org/wiki/HTTP_pipelining) to efficiently create / update a large number of tasks.
 
 #### Examples
 
