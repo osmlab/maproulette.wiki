@@ -252,6 +252,19 @@ Common statuses are:
       }
     ]
 
+
+*** 
+### Create a new challenge
+
+`PUT /api/admin/challenge/<slug>`
+
+Creates a new challenge that will henceforth be know as `slug`.
+The minimum payload contains a full challenge title:
+
+    {
+      "title": "What a wonderful Challenge!"
+    }
+
 ***
 ### Update a task 
 
