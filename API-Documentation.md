@@ -265,6 +265,15 @@ The minimum payload contains a full challenge title:
       "title": "What a wonderful Challenge!"
     }
 
+Other properties you can set on a challenge are: 
+* **geometry** - the task geometry (NOT YET IMPLEMENTED)
+* **description** - longer challenge description
+* **blurb** - a short blurb about this challenge
+* **help** - a brief help text
+* **instruction** - longer challenge instruction
+* **active** - Is the challenge active or not? (true or false)
+* **difficulty** - Difficulty level (1: easy, 2: normal, 3: expert)
+
 ***
 ### Update a task 
 
