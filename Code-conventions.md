@@ -1,0 +1,1 @@
+Javascript should be formatted according to these jsbeautify settings: https://gist.github.com/mvexel/9061170
