@@ -6,5 +6,5 @@ _If you use Sublime Text, use the beautifier package: https://github.com/engines
 # Python
 Should validate against flake8 http://flake8.readthedocs.org/en/latest/
 
-_If you use Sublime Text, use https://github.com/dreadatour/Flake8Lint _
+_If you use Sublime Text, use https://github.com/dreadatour/Flake8Lint_
 
