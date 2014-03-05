@@ -1,6 +1,6 @@
 Challenge Style Guide
 
-# Challenge Title
+## Challenge Title
 
 All challenges require a title. The title is a string that must be no
 longer than 128 characters. The title is what is used for identifying
@@ -14,7 +14,7 @@ appended to the name of the challenge.
 Challenges should also use "Headline Titles". In English, this means
 that each word (or major word) should be capitalized".
 
-## Examples
+### Examples
 
 *Good Challenge Titles*
 
@@ -27,10 +27,9 @@ that each word (or major word) should be capitalized".
 "Challenge 10"
 "Map validation errors"
 
-
 When the challenge has a bounding polygon, the challenge should 
 
-# Challenge Slug
+## Challenge Slug
 
 All challenge require a unique identifier, in this case, a slug. From
 the Django documentation on slugs, "A short label for something,
@@ -44,7 +43,7 @@ The slug for a challenge should generally match its challenge title in
 a meaningful way. For challenges which are bound, it's suggested that
 the geography be placed at the end of the slug.
 
-## Examples
+### Examples
 
 *Good Slugs*
 
@@ -57,7 +56,7 @@ the geography be placed at the end of the slug.
 "chal10"
 "map\_validation\_errors"
 
-# Blurb
+## Blurb
 
 Every challenge should have a blurb. A blurb is a short, one sentence
 description of the challenge that is useful to quickly explain what
@@ -66,7 +65,7 @@ the challenge is about.
 It should generally follow the [human readable](#humanradable)
 guidelines.
 
-## Examples
+### Examples
 
 *Good Blurbs*
 
@@ -82,4 +81,4 @@ situations which cannot be accounted for automatically."
 "Validation errors"
 
 
-# <a name="humanreadable"></a>Human Readable
+## <a name="humanreadable"></a>Human Readable
