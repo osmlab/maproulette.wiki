@@ -1,5 +1,3 @@
-Challenge Style Guide
-
 ## Challenge Title
 
 All challenges require a title. The title is a string that must be no
