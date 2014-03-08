@@ -5,10 +5,6 @@ longer than 128 characters. The title is what is used for identifying
 a challenge. It should be short (three or four words should be
 sufficient) and generally self-explanatory.
 
-When there are several challenges querying for the same situation but
-differ only by bounding polygons, the name of the polygon should be
-appended to the name of the challenge.
-
 Challenges should also use "Headline Titles". In English, this means
 that each word (or major word) should be capitalized".
 
@@ -16,9 +12,9 @@ that each word (or major word) should be capitalized".
 
 *Good Challenge Titles*
 
-"Zoro Ways - United States"
-"Zoro Ways - Canada"
+"Zoro Ways"
 "Crossing Roads"
+"Addresses Outside Buildings"
 
 *Bad Challenge Titles*
 
@@ -45,8 +41,7 @@ the geography be placed at the end of the slug.
 
 *Good Slugs*
 
-"zoro-us"
-"zoro-ca"
+"tiger_names-us"
 "xing-roads"
 
 **Bad Slugs**
@@ -77,6 +72,17 @@ the same level. This might include bridges, tunnels, or other
 situations which cannot be accounted for automatically."
 
 "Validation errors"
+
+# Geographic Bounds
+
+Challenges may optionally have geographic bounds. These bounds are
+useful when a challenge is specific to a region. For example, if the
+challenge were related strictly to TIGER data, then it would make
+sense to create a geographic bounds of the United States. Generally,
+though, geographic boundaries are not needed. Even if a specific
+challenge's query is only built up from a specific region, it does not
+make sense to geographically bound the challenge if there is a chance
+that the region might change in the future.
 
 
 ## <a name="humanreadable"></a>Human Readable
