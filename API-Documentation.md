@@ -328,5 +328,5 @@ This would be a typical payload for a new task being created, including a custom
 This would be the payload for closing a task because the problem no longer exists:
 
     { 
-      "status" : "closed"
+      "status" : "deleted"
     }
