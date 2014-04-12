@@ -63,15 +63,15 @@ explanation as well.
 Installation
 =============
 
-## Find a host running Ubuntu 13.10 that you have root access to
+### Find a host running Ubuntu 13.10 that you have root access to
 
 We can't give you a machine to run these commands on. You can use a virtual host on your own machine, a cloud instance, or a physical server.
 
-## Create a user to run these commands as
+### Create a user to run these commands as
 
 The fabric commands need to run as a user who has sudo permissions. You could also use root here.
 
-## Create your configuration rc file.
+### Create your configuration rc file.
 
 Using the above terms, create a configuration file that contains the
 correct values. Provided below is a sample
@@ -81,22 +81,22 @@ correct values. Provided below is a sample
    instance = myinstance.example.com
    setting = dev
 
-## Use fabric to set up the system
+### Use fabric to set up the system
 
 `fab -c mynewfile setup_system`
 
-## Use fabric to set up the instance
+### Use fabric to set up the instance
 
 `fab -c mynewfile create_deployment`
 
-## Make some final configuration tweaks
+### Make some final configuration tweaks
 
 You will need to log into your system and manually edit the config.py file to add in your OSM and Mailgun API keys. That configuration file will be in `/srv/www/myinstance.example.com/htdocs/config.py`
 
-## Restart uwsgi
+### Restart uwsgi
 
 `fab -c mynewfile restart_uwsgi`
 
-## Make yourself a peanut butter and jelly sandwich and a glass of milk.
+### Make yourself a peanut butter and jelly sandwich and a glass of milk.
 
 You're done!
