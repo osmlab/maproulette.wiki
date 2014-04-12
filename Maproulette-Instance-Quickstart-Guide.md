@@ -81,9 +81,13 @@ correct values. Provided below is a sample
    instance = myinstance.example.com
    setting = dev
 
-## Use fabric to set up the system: `fab -c mynewfile setup_system`
+## Use fabric to set up the system
 
-## Use fabric to set up the instance `fab -c mynewfile create_deployment`
+`fab -c mynewfile setup_system`
+
+## Use fabric to set up the instance
+
+`fab -c mynewfile create_deployment`
 
 ## Make some final configuration tweaks
 
