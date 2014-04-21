@@ -296,7 +296,7 @@ For an **existing task**, there are no required properties, so in theory you cou
 
 For a **new task**, task geometries must be supplied, the rest is optional. The task geometries consist of the geometry itself, and optionally the OpenStreetMap ID of the object, if it corresponds to an OSM object. The geometry must be supplied as a nested GeoJSON serialization.
 
-Note that there is no bulk update / insert endpoint for now. Use [HTTP pipelining](http://en.wikipedia.org/wiki/HTTP_pipelining) to efficiently create / update a large number of tasks.
+If you want to update a large number of tasks at once, please consider using the bulk task upload endpoint (see below).
 
 #### Examples
 
@@ -330,3 +330,63 @@ This would be the payload for closing a task because the problem no longer exist
     { 
       "status" : "deleted"
     }
+
+***
+### Update multiple tasks at once 
+
+`PUT /api/admin/challenge/<slug>/tasks` 
+
+Updates the properties of a single task, or creates it if it does not exist
+
+#### Payload
+
+The payload is JSON representing an array of individual task dictionaries, see above for the definition of the single task dictionary. 
+
+#### Example
+
+    [
+      { 
+        "instruction" : "This is a hard task!",
+        "geometries" : {
+          "type": "FeatureCollection",
+          "features": [
+            { "type": "Feature",
+              "geometry": 
+              { "type": "Point", 
+                "coordinates": [-41.4710170873565, 31.235521774136]
+              },
+              "properties": {"osmid": 12345}
+            },
+            { "type": "Feature",
+              "geometry": 
+              { "type": "LineString", 
+                "coordinates": [[-88.72199, 30.39396], [-88.72135, 30.39395], [-88.72125, 30.3939]]
+              },
+              "properties": {"osmid": 23456}
+            }
+          ]
+        }
+      },
+      { 
+        "instruction" : "This is another task",
+        "geometries" : {
+          "type": "FeatureCollection",
+          "features": [
+            { "type": "Feature",
+              "geometry": 
+              { "type": "Point", 
+                "coordinates": [-102.234324, 34.2309814]
+              },
+              "properties": {"osmid": 2345567788}
+            },
+            { "type": "Feature",
+              "geometry": 
+              { "type": "LineString",
+                "coordinates": [[-82.15821, 36.59216], [-82.15896, 36.59273], [-82.15876, 36.59271], [-82.15911, 36.59294]]
+              },
+              "properties": {"osmid": 34534543534}
+            }
+          ]
+        }
+      },
+    ]
