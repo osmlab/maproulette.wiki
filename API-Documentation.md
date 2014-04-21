@@ -336,7 +336,7 @@ This would be the payload for closing a task because the problem no longer exist
 
 `PUT /api/admin/challenge/<slug>/tasks` 
 
-Updates the properties of a single task, or creates it if it does not exist
+Updates the properties of one or more tasks, or creates them if they do not exist.
 
 #### Payload
 
