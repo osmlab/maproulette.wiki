@@ -345,48 +345,102 @@ The payload is JSON representing an array of individual task dictionaries, see a
 #### Example
 
     [
-      { 
-        "instruction" : "This is a hard task!",
-        "geometries" : {
-          "type": "FeatureCollection",
-          "features": [
-            { "type": "Feature",
-              "geometry": 
-              { "type": "Point", 
-                "coordinates": [-41.4710170873565, 31.235521774136]
-              },
-              "properties": {"osmid": 12345}
+        {
+            "geometries": {
+                "features": [
+                    {
+                        "geometry": {
+                            "coordinates": [
+                                [
+                                    -82.46102,
+                                    27.94211
+                                ],
+                                [
+                                    -82.46191,
+                                    27.94032
+                                ],
+                                [
+                                    -82.46102,
+                                    27.94173
+                                ],
+                                [
+                                    -82.46102,
+                                    27.94164
+                                ]
+                            ],
+                            "type": "LineString"
+                        },
+                        "id": null,
+                        "properties": {
+                            "osmid": 10982458
+                        },
+                        "type": "Feature"
+                    },
+                    {
+                        "geometry": {
+                            "coordinates": [
+                                -82.461465,
+                                27.941024
+                            ],
+                            "type": "Point"
+                        },
+                        "id": null,
+                        "properties": {},
+                        "type": "Feature"
+                    }
+                ],
+                "type": "FeatureCollection"
             },
-            { "type": "Feature",
-              "geometry": 
-              { "type": "LineString", 
-                "coordinates": [[-88.72199, 30.39396], [-88.72135, 30.39395], [-88.72125, 30.3939]]
-              },
-              "properties": {"osmid": 23456}
-            }
-          ]
-        }
-      },
-      { 
-        "instruction" : "This is another task",
-        "geometries" : {
-          "type": "FeatureCollection",
-          "features": [
-            { "type": "Feature",
-              "geometry": 
-              { "type": "Point", 
-                "coordinates": [-102.234324, 34.2309814]
-              },
-              "properties": {"osmid": 2345567788}
+            "identifier": "-245422134830019020515072624911431000923134125997",
+            "instruction": "1. [Zorro first = 5.4 degrees, second = 29.1 degrees]: 109824580003:109824580004:109824580005 (10982458,10982458,10982458)"
+        },
+        {
+            "geometries": {
+                "features": [
+                    {
+                        "geometry": {
+                            "coordinates": [
+                                [
+                                    -82.15821,
+                                    36.59216
+                                ],
+                                [
+                                    -82.15896,
+                                    36.59273
+                                ],
+                                [
+                                    -82.15876,
+                                    36.59271
+                                ],
+                                [
+                                    -82.15911,
+                                    36.59294
+                                ]
+                            ],
+                            "type": "LineString"
+                        },
+                        "id": null,
+                        "properties": {
+                            "osmid": 19628476
+                        },
+                        "type": "Feature"
+                    },
+                    {
+                        "geometry": {
+                            "coordinates": [
+                                -82.15886,
+                                36.59272
+                            ],
+                            "type": "Point"
+                        },
+                        "id": null,
+                        "properties": {},
+                        "type": "Feature"
+                    }
+                ],
+                "type": "FeatureCollection"
             },
-            { "type": "Feature",
-              "geometry": 
-              { "type": "LineString",
-                "coordinates": [[-82.15821, 36.59216], [-82.15896, 36.59273], [-82.15876, 36.59271], [-82.15911, 36.59294]]
-              },
-              "properties": {"osmid": 34534543534}
-            }
-          ]
+            "identifier": "-417552606960620657971358843856641634245254110348",
+            "instruction": "2. [Zorro first = 36.3 degrees, second = 32.2 degrees]: 196284740002:196111360001:196284760001 (19628474,19611136,19628476)"
         }
-      },
     ]
