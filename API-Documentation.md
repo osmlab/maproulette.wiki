@@ -229,7 +229,7 @@ Common statuses are:
 * **fixed** - The task has been fixed by a MapRoulette user. _This status can only be set from within MapRoulette_
 * **falsepositive** - The task has been marked as a false positive by a MapRoulette user. _This status can only be set from within MapRoulette_
 * **skipped** - The task has been skipped (looked at, but not fixed) by a MapRoulette user. _This status can only be set from within MapRoulette_
-* **closed** - The task has been closed because the problem disappeared outside of MapRoulette. 
+* **deleted** - The task is deleted because the problem disappeared outside of MapRoulette. 
 
 #### Example Response
 
@@ -289,7 +289,7 @@ The  properties that can be set on a task are:
 
 * **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid` property.
 * **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
-* **status** - The task status. The only status that can be set outside of MapRoulette is `closed`.
+* **status** - The task status.
 
 
 For an **existing task**, there are no required properties, so in theory you could supply {} and the task would just be touched.
