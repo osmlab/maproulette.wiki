@@ -254,28 +254,52 @@ Common statuses are:
 
 
 *** 
-### Create a new challenge
+### Create or update challenge
 
 `PUT /api/admin/challenge/<slug>`
 
-Creates a new challenge that will henceforth be know as `slug`.
-The minimum payload contains a full challenge title:
+Creates or updates challenge.
+
+#### Payload
+
+Here is an example:
 
     {
-      "title": "What a wonderful Challenge!"
+      "title": "Repair Motorways",
+      "description": "Repair all motorways",
+      "blurb": "For this challenge, the idea is to repair all motorways",
+      "help": "Repair the motorway where it is broken as indicated on the map",
+      "instructions": "Look at the map for broken pieces of way. Go into you editor and repair them as needed",
+      "active": true,
+      "difficulty": 2
     }
 
-Other properties you can set on a challenge are: 
-* **geometry** - the task geometry (NOT YET IMPLEMENTED)
-* **description** - longer challenge description
-* **blurb** - a short blurb about this challenge
-* **help** - a brief help text
-* **instruction** - longer challenge instruction
-* **active** - Is the challenge active or not? (true or false)
-* **difficulty** - Difficulty level (1: easy, 2: normal, 3: expert)
+It is usually a bad idea to make a challenge active upon creating it, because it will not yet have any tasks. A typical challenge creation cycle would be:
+
+1. Post the challenge creation, omitting `"active": true`
+2. Post some tasks to the challenge
+3. Post an update to the challenge, setting `active` to `true`. 
+
+If you update, supply only the properties you want to change. For example, if you want to deactivate a challenge, do:
+
+    {
+      "active": false
+    }
+
+
+#### Properties
+
+* **title** - the Challenge title in plain text _required_
+* **geometry** - the task geometry (NOT YET IMPLEMENTED) _optional_
+* **description** - longer challenge description in plain text _optional_
+* **blurb** - a short blurb about this challenge in plain text _optional_
+* **help** - a brief help text in plain text _optional_
+* **instruction** - longer challenge instruction, can be HTML _optional_
+* **active** - Is the challenge active or not? (true or false, defaults to false on creation) _optional_
+* **difficulty** - Difficulty level (1: easy, 2: normal, 3: expert) _optional_
 
 ***
-### Update a task 
+### Create or update a task 
 
 `PUT /api/admin/challenge/<slug>/task/<task_identifier>` 
 
