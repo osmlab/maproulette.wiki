@@ -269,7 +269,6 @@ Here is an example:
       "description": "Repair all motorways",
       "blurb": "For this challenge, the idea is to repair all motorways",
       "help": "Repair the motorway where it is broken as indicated on the map",
-      "instructions": "Look at the map for broken pieces of way. Go into you editor and repair them as needed",
       "active": true,
       "difficulty": 2
     }
