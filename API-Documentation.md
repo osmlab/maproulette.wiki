@@ -115,7 +115,7 @@ Get the polygon for the challenge identified by `slug`. The polygon identifies t
 ***
 ### Get a random task for a challenge
 
-`GET /api/challenges/<slug>/task`
+`GET /api/challenge/<slug>/task`
 
 Return a (random) task and its basic information for the challenge identified by `slug`
 
