@@ -160,7 +160,11 @@ identified by `slug`
 
 Update the task identified by `task_id` for the challenge identified by `slug`.
 
-FIXME what is the payload?
+### Example
+
+    {
+     'identifier': 123456,
+     }
 
 ***
 ### Get the geometries for a task
