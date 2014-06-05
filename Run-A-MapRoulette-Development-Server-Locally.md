@@ -85,10 +85,6 @@ Ensure that maproulette will be accessible to python:
 
     add2virtualenv .
 
-Generate a Flask application secret:
-
-    python bin/make_secret.py
-
 Have a look at the configuration defaults at `maproulette/config/__init__.py` and adapt as needed. In particular:
 
 * Set an application secret unique to your instance
@@ -119,6 +115,18 @@ Now we're ready to generate the database tables from the model:
 If you're developing, you may want to load some test challenges and tasks:
 
     python manage.py create_testdata
+
+The last step is to compile the client Javascript from the [React JSX](http://facebook.github.io/react/docs/jsx-in-depth.html). For this you need `react-tools` which is installed using [npm](https://www.npmjs.org/). _This step is optional if you will not be working on the client, having the Javascript available is strictly not necessary._ 
+
+    npm install -g react-tools
+
+Then, you can either compile the JSX file once so as to have it available to the client:
+
+    cat /path/to/maproulette/jsx/maproulette.js | jsx > /path/to/maproulette/maproulette/static/js/maproulette.js
+
+If you want to work on the client, you will probably want to make use of the watch mode that `jsx` offers, so any change to the JSX file is picked up and the Javascript file recompiled: 
+
+    jsx --watch /path/to/maproulette/jsx /path/to/maproulette/maproulette/static/js
 
 Finally, run the server:
 
