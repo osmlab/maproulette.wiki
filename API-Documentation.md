@@ -370,7 +370,7 @@ Updates the properties of one or more tasks, or creates them if they do not exis
 
 The payload is an array of JSON objects. Each JSON object represents a task that you want to upload. The JSON object is comprised of three keys: 'geometries', 'identifier', and 'instruction'. 
 
-The 'geometries' key contains a [GeoJSON Feature Collection](http://geojson.org/geojson-spec.html#examples) object that is comprised of various geometries (points, linestrings, polygons). Each geometry of the GeoJSON Feature Collection contains properties that at associated with the specific task. The 'identifier' key contains a unique string that MapRoulette can use to identify the uploaded task. The 'instruction' key contains the instruction you want included with your uploaded task. 
+The 'geometries' key contains a [GeoJSON Feature Collection](http://geojson.org/geojson-spec.html#examples) object that is comprised of various geometries (points, linestrings, polygons). Each geometry of the GeoJSON Feature Collection contains properties that are associated with the specific task. The 'identifier' key contains a unique string that MapRoulette can use to identify the uploaded task. The 'instruction' key contains the instruction you want included with your uploaded task. 
 
 Below is an example of a JSON payload that is acceptable by MapRoulette
 
