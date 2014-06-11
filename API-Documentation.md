@@ -1,225 +1,6 @@
-## Client API
-
-This API is used by the web front end. 
-
-You need to be authenticated against the OSM OAuth interface for all API calls. 
-
-All GET calls return JSON, or GeoJSON if the response is geo.
-
-***
-### List Challenges
-
-`GET /api/challenges` 
-
-Get a list of available challenges. 
-
-Note that by default, this only returns challenges that are local to the user. Local challenges are challenges whose polygons cover less than the threshold set in the `MAX_SQ_DEGREES_FOR_LOCAL` configuration parameter, and the user's home location (as set in the OpenStreetMap user settings) lies within the challenge's polygon. See below for how to override this.
-
-Parameters (all are optional):
-
-* `contains=lon|lat` Return only challenges whose bounding polygon contains the point `(lon, lat)`. This will not return any 'global' challenges (that do not have bounding polygons defined).
-* `difficulty=[1|2|3]` Return only challenges that are of a certain difficulty level, where 1 = easy, 2 = medium and 3 = hard.
-* `all=true` Force return all challenges, regardless whether they are local or not.
-
-#### Example response
-
-    [
-      {
-        "difficulty": 3,
-         "slug": "test1",
-         "islocal": false,
-         "title": "Test Challenge 1"
-      },
-       {
-        "difficulty": 1,
-         "slug": "test2",
-         "islocal": false,
-         "title": "Test Challenge 2"
-      },
-    ]
-
-***
-### Get Challenge Details
-
-`GET /api/challenge/<slug>`
-
-Metadata on a challenge identified by `slug`
-
-#### Example Response
-
-    {
-      "description": "This describes the fifth test challenge in more detail",
-      "done_dlg": {
-        "buttons": "",
-        "text": "This area is being loaded in your editor. Did you fix it?"
-      },
-      "instruction": "Five score years ago, a great American, in whose....",
-      "difficulty": 1,
-      "active": true,
-      "blurb": "This is the fifth test challenge",
-      "help": "Four score and seven years ago our fathers..."
-    }
-
-***
-### Get Challenge Statistics
-
-`GET /api/challenge/<slug>/stats` 
-
-Statistics about a challenge identified by `slug`
-
-#### Example Response
-
-    {
-      "available": 99,
-      "total": 100
-    }
-
-***
-### Get Challenge Polygon
-
-`GET /api/challenge/<slug>/polygon` 
-
-Get the polygon for the challenge identified by `slug`. The polygon identifies the spatial extent of the challenge. Returns the entire world unless the challenge provider supplied a different extent.
-
-#### Example Response
-
-    {
-      "type": "Polygon",
-      "coordinates": [
-        [
-          [
-            -87.0,
-             20.0
-          ],
-           [
-            -87.0,
-             21.0
-          ],
-           [
-            -88.0,
-             21.0
-          ],
-           [
-            -88.0,
-             20.0
-          ],
-           [
-            -87.0,
-             20.0
-          ]
-        ]
-      ]
-    }
-
-
-***
-### Get a random task for a challenge
-
-`GET /api/challenge/<slug>/task`
-
-Return a (random) task and its basic information for the challenge identified by `slug`
-
-Parameters (all are optional):
-
-* `near=lon|lat` Get challenges within a certain buffer (defined as
-  `NEARBUFFER` in `maproulette.cfg`) of the point `lon|lat`). Note
-  that all 'distances' are in degrees
-
-* `assign={0|1}` To assign the task to a user or not. Defaults to 1
-  (True)
-
-#### Example Response
-
-    {
-      "text": "never forget that can be have devotion shall portion the of that which It as",
-      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
-      "location": "-87.1990711924|20.2659097328"
-    }
-
-
-***
-### Get basic information for a specific task
-
-`GET /api/challenge/<slug>/task/<task_identifier>` 
-
-Get a task and its detailed information identified by `task_identifier` for the challenge
-identified by `slug`
-
-#### Example Response
-
-    {
-      "text": "never forget that can be have devotion shall portion the of that which It as",
-      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
-      "location": "-87.1990711924|20.2659097328"
-    }
-
-***
-### Update a task
-
-`POST /api/challenge/<slug>/task/<task_identifier>` 
-
-Update the task identified by `task_id` for the challenge identified by `slug`.
-
-### Example
-
-    {
-     'identifier': 123456,
-     }
-
-***
-### Get the geometries for a task
-
-`GET /api/challenge/<slug>/task/<task_identifier>/geometries` 
-
-Get the geometries and their properties involved with the task identified by `task_identifier` for the challenge identified by `slug`. 
-
-#### Example Response
-
-    {
-      "type": "FeatureCollection",
-      "features": [
-        {
-          "geometry": {
-            "type": "Point",
-            "coordinates": [
-              -87.199071192396,
-              20.26590973278159
-            ]
-          },
-          "type": "Feature",
-          "id": null,
-          "properties": {
-            "selected": true,
-            "osmid": 326623386
-          }
-        },
-        {
-          "geometry": {
-            "type": "LineString",
-            "coordinates": [
-              [
-                -87.199071192396,
-                20.26590973278159
-              ],
-              [
-                -87.19496891502735,
-                20.272784574293198
-              ]
-            ]
-          },
-          "type": "Feature",
-          "id": null,
-          "properties": {
-            "selected": true,
-            "osmid": 761469003
-          }
-        }
-      ]
-    }
-
 ## Challenge Administration API
 
-This API is used by Challenge providers to update their challenges and their task queue.
+This API is used by Challenge providers to update their challenges and their task queue. On MapRoulette.org, this API is accessible from localhost only, so you need an SSH tunnel into the MapRoulette server to access it. Contact the authors at maproulette@maproulette.org to learn more.
 
 ***
 ### Bulk List Task Statuses 
@@ -472,3 +253,401 @@ The payload is JSON representing an array of individual task dictionaries, see a
             "instruction": "2. [Zorro first = 36.3 degrees, second = 32.2 degrees]: 196284740002:196111360001:196284760001 (19628474,19611136,19628476)"
         }
     ]
+
+## Client API
+
+This API is used by the web front end. It is not accessible or useful for anything beyond the MapRoulette client. You need to be authenticated against the OSM OAuth interface for all API calls.
+
+All GET calls return JSON, or GeoJSON if the response is geo.
+
+***
+### List Challenges
+
+`GET /api/challenges` 
+
+Get a list of available challenges. 
+
+Note that by default, this only returns challenges that are local to the user. Local challenges are challenges whose polygons cover less than the threshold set in the `MAX_SQ_DEGREES_FOR_LOCAL` configuration parameter, and the user's home location (as set in the OpenStreetMap user settings) lies within the challenge's polygon. See below for how to override this.
+
+Parameters (all are optional):
+
+* `contains=lon|lat` Return only challenges whose bounding polygon contains the point `(lon, lat)`. This will not return any 'global' challenges (that do not have bounding polygons defined).
+* `difficulty=[1|2|3]` Return only challenges that are of a certain difficulty level, where 1 = easy, 2 = medium and 3 = hard.
+* `all=true` Force return all challenges, regardless whether they are local or not.
+
+#### Example response
+
+    [
+      {
+        "difficulty": 3,
+         "slug": "test1",
+         "islocal": false,
+         "title": "Test Challenge 1"
+      },
+       {
+        "difficulty": 1,
+         "slug": "test2",
+         "islocal": false,
+         "title": "Test Challenge 2"
+      },
+    ]
+
+***
+### Get Challenge Details
+
+`GET /api/challenge/<slug>`
+
+Metadata on a challenge identified by `slug`
+
+#### Example Response
+
+    {
+      "description": "This describes the fifth test challenge in more detail",
+      "done_dlg": {
+        "buttons": "",
+        "text": "This area is being loaded in your editor. Did you fix it?"
+      },
+      "instruction": "Five score years ago, a great American, in whose....",
+      "difficulty": 1,
+      "active": true,
+      "blurb": "This is the fifth test challenge",
+      "help": "Four score and seven years ago our fathers..."
+    }
+
+***
+### Statistics
+
+The various statistics endpoints are used by the User / Challenge / Overall statistics views, as well as on the main interface to provide a quick total / unfixed count for challenges.
+
+All statistics endpoint can be parametrized with a time slice in the form `?start=YYYYMMDDHHMM&end=YYYYMMDDHHMM`, where the end timestamp is optional (if omitted, the currrent UTC time will be used) and the hours and minutes are optional (if omitted, 00:00 will be used.) Note that everything is stored as UTC times, so that is what you should input.
+
+`GET /api/stats/challenge/<slug>/summary` 
+
+Summary statistics about a challenge identified by `slug`
+
+#### Example Response
+
+    {
+      "available": 99,
+      "total": 100
+    }
+
+***
+
+`GET /api/stats`
+
+Overall breakdown of task statuses.
+
+`GET /api/stats/user/<user_id>`
+
+Breakdown of task statuses for one user.
+
+`GET /api/stats/challenge/<challenge_id>`
+
+Breakdown of task statuses for one challenge.
+
+#### Example Response
+
+    {
+        "alreadyfixed": 6, 
+        "assigned": 377, 
+        "available": 106, 
+        "created": 157983, 
+        "deleted": 4684, 
+        "editing": 176, 
+        "falsepositive": 73, 
+        "fixed": 80, 
+        "skipped": 170
+    }
+
+
+`GET /api/stats/users`
+
+Overall breakdown of task statuses by user.
+
+`GET /api/stats/challenge/<challenge_slug>/users`
+
+Breakdown of task statuses by user for one challenge.
+
+#### Example Response
+
+    [
+        {
+            "User 1": {
+                "assigned": 33, 
+                "editing": 11, 
+                "falsepositive": 13, 
+                "skipped": 24
+            }
+        }, 
+        {
+            "User 4": {
+                "alreadyfixed": 1, 
+                "assigned": 21, 
+                "editing": 5, 
+                "falsepositive": 2, 
+                "fixed": 1, 
+                "skipped": 9
+            }
+        }, 
+        {
+            "User 9": {
+                "assigned": 1, 
+                "editing": 1
+            }
+        }, 
+        {
+            "User 10": {
+                "assigned": 1, 
+                "editing": 3, 
+                "fixed": 3
+            }
+        }
+    ]
+
+`GET /api/stats/history`
+
+Overall breakdown of task statuses by day.
+
+`GET /api/stats/user/<user_id>/history`
+
+Breakdown of task statuses by day for one user.
+
+`GET /api/stats/challenge/<challenge_slug>/history`
+
+Breakdown of task statuses by day for one challenge.
+
+
+#### Example Response
+
+
+    [
+        {
+            "2014-04-08T00:00:00": {
+                "alreadyfixed": 17, 
+                "assigned": 322, 
+                "created": 46112, 
+                "editing": 146, 
+                "falsepositive": 155, 
+                "fixed": 47, 
+                "skipped": 47
+            }
+        }, 
+        {
+            "2014-04-09T00:00:00": {
+                "alreadyfixed": 4, 
+                "assigned": 430, 
+                "available": 76, 
+                "created": 1038, 
+                "deleted": 1085, 
+                "editing": 76, 
+                "falsepositive": 27, 
+                "fixed": 14, 
+                "skipped": 362
+            }
+        }, 
+        {
+            "2014-04-10T00:00:00": {
+                "alreadyfixed": 9, 
+                "assigned": 509, 
+                "available": 35, 
+                "created": 39234, 
+                "deleted": 896, 
+                "editing": 253, 
+                "falsepositive": 47, 
+                "fixed": 145, 
+                "skipped": 280
+            }
+        }
+    ]
+
+`GET /api/stats/challenges`
+
+Breakdown of task statuses by challenge.
+
+`GET /api/stats/user/<user_id>/challenges`
+
+Breakdown of task statuses by user and challenge.
+
+#### Example Response
+
+    [
+        {
+            "null": {
+                "assigned": 6, 
+                "editing": 4
+            }
+        }, 
+        {
+            "badrampangles": {
+                "falsepositive": 2
+            }
+        }, 
+        {
+            "conn": {
+                "assigned": 3, 
+                "editing": 4, 
+                "skipped": 6
+            }
+        }, 
+        {
+            "missingroundabout": {
+                "assigned": 1, 
+                "editing": 1, 
+                "fixed": 1
+            }
+        }, 
+        {
+            "missingroundabouttest": {
+                "alreadyfixed": 1, 
+                "assigned": 2, 
+                "editing": 1, 
+                "skipped": 3
+            }
+        }
+    ]
+
+
+***
+
+### Get Challenge Polygon
+
+`GET /api/challenge/<slug>/polygon` 
+
+Get the polygon for the challenge identified by `slug`. The polygon identifies the spatial extent of the challenge. Returns the entire world unless the challenge provider supplied a different extent.
+
+#### Example Response
+
+    {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            -87.0,
+             20.0
+          ],
+           [
+            -87.0,
+             21.0
+          ],
+           [
+            -88.0,
+             21.0
+          ],
+           [
+            -88.0,
+             20.0
+          ],
+           [
+            -87.0,
+             20.0
+          ]
+        ]
+      ]
+    }
+
+
+***
+### Get a random task for a challenge
+
+`GET /api/challenge/<slug>/task`
+
+Return a (random) task and its basic information for the challenge identified by `slug`
+
+Parameters (all are optional):
+
+* `near=lon|lat` Get challenges within a certain buffer (defined as
+  `NEARBUFFER` in `maproulette.cfg`) of the point `lon|lat`). Note
+  that all 'distances' are in degrees
+
+* `assign={0|1}` To assign the task to a user or not. Defaults to 1
+  (True)
+
+#### Example Response
+
+    {
+      "text": "never forget that can be have devotion shall portion the of that which It as",
+      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
+      "location": "-87.1990711924|20.2659097328"
+    }
+
+
+***
+### Get basic information for a specific task
+
+`GET /api/challenge/<slug>/task/<task_identifier>` 
+
+Get a task and its detailed information identified by `task_identifier` for the challenge
+identified by `slug`
+
+#### Example Response
+
+    {
+      "text": "never forget that can be have devotion shall portion the of that which It as",
+      "id": "23d3c477-4918-47f3-b298-bea84ce55844",
+      "location": "-87.1990711924|20.2659097328"
+    }
+
+***
+### Update a task
+
+`POST /api/challenge/<slug>/task/<task_identifier>` 
+
+Update the task identified by `task_id` for the challenge identified by `slug`.
+
+### Example
+
+    {
+     'identifier': 123456,
+     }
+
+***
+### Get the geometries for a task
+
+`GET /api/challenge/<slug>/task/<task_identifier>/geometries` 
+
+Get the geometries and their properties involved with the task identified by `task_identifier` for the challenge identified by `slug`. 
+
+#### Example Response
+
+    {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -87.199071192396,
+              20.26590973278159
+            ]
+          },
+          "type": "Feature",
+          "id": null,
+          "properties": {
+            "selected": true,
+            "osmid": 326623386
+          }
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -87.199071192396,
+                20.26590973278159
+              ],
+              [
+                -87.19496891502735,
+                20.272784574293198
+              ]
+            ]
+          },
+          "type": "Feature",
+          "id": null,
+          "properties": {
+            "selected": true,
+            "osmid": 761469003
+          }
+        }
+      ]
+    }
