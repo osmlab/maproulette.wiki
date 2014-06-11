@@ -258,11 +258,207 @@ Below is an example of a JSON payload that is acceptable by MapRoulette
         }
     ]
 
+## Statistics API
+
+The various statistics endpoints are used by a yet-to-be-published Maproulette Statistics page or set of pages.
+
+All statistics endpoint can be parametrized with a time slice in the form `?start=YYYYMMDDHHMM&end=YYYYMMDDHHMM`, where the end timestamp is optional (if omitted, the currrent UTC time will be used) and the hours and minutes are optional (if omitted, 00:00 will be used.) Note that everything is stored as UTC times, so that is what you should input.
+
+***
+### Summary Statistics
+
+This gives a breakdown of task statuses overall, per challenge, or per user.
+
+`GET /api/stats`
+`GET /api/stats/user/<user_id>`
+`GET /api/stats/challenge/<challenge_id>`
+
+#### Example Response
+
+    {
+        "alreadyfixed": 6, 
+        "assigned": 377, 
+        "available": 106, 
+        "created": 157983, 
+        "deleted": 4684, 
+        "editing": 176, 
+        "falsepositive": 73, 
+        "fixed": 80, 
+        "skipped": 170
+    }
+
+You can also get a breakdown of these for all users:
+
+`GET /api/stats/users`
+`GET /api/stats/challenge/<challenge_slug>/users`
+
+#### Example Response
+
+    [
+        {
+            "User 1": {
+                "assigned": 33, 
+                "editing": 11, 
+                "falsepositive": 13, 
+                "skipped": 24
+            }
+        }, 
+        {
+            "User 4": {
+                "alreadyfixed": 1, 
+                "assigned": 21, 
+                "editing": 5, 
+                "falsepositive": 2, 
+                "fixed": 1, 
+                "skipped": 9
+            }
+        }, 
+        {
+            "User 9": {
+                "assigned": 1, 
+                "editing": 1
+            }
+        }, 
+        {
+            "User 10": {
+                "assigned": 1, 
+                "editing": 3, 
+                "fixed": 3
+            }
+        }
+    ]
+
+Or by challenge:
+
+`GET /api/stats/challenges`
+`GET /api/stats/user/<user_id>/challenges`
+
+#### Example Response
+
+    [
+        {
+            "null": {
+                "assigned": 6, 
+                "editing": 4
+            }
+        }, 
+        {
+            "badrampangles": {
+                "falsepositive": 2
+            }
+        }, 
+        {
+            "conn": {
+                "assigned": 3, 
+                "editing": 4, 
+                "skipped": 6
+            }
+        }, 
+        {
+            "missingroundabout": {
+                "assigned": 1, 
+                "editing": 1, 
+                "fixed": 1
+            }
+        }, 
+        {
+            "missingroundabouttest": {
+                "alreadyfixed": 1, 
+                "assigned": 2, 
+                "editing": 1, 
+                "skipped": 3
+            }
+        }
+    ]
+
+This can be further broken down by day, as follows:
+
+`GET /api/stats/history`
+`GET /api/stats/user/<user_id>/history`
+`GET /api/stats/challenge/<challenge_slug>/history`
+`GET /api/stats/challenge/<challenge_slug>/user/<user_id>/history`
+`GET /api/stats/user/<user_id>/challenge/<challenge_slug>/history`
+
+(The last two requests are equivalent)
+
+#### Example Response
+
+
+    [
+        {
+            "2014-04-08T00:00:00": {
+                "alreadyfixed": 17, 
+                "assigned": 322, 
+                "created": 46112, 
+                "editing": 146, 
+                "falsepositive": 155, 
+                "fixed": 47, 
+                "skipped": 47
+            }
+        }, 
+        {
+            "2014-04-09T00:00:00": {
+                "alreadyfixed": 4, 
+                "assigned": 430, 
+                "available": 76, 
+                "created": 1038, 
+                "deleted": 1085, 
+                "editing": 76, 
+                "falsepositive": 27, 
+                "fixed": 14, 
+                "skipped": 362
+            }
+        }, 
+        {
+            "2014-04-10T00:00:00": {
+                "alreadyfixed": 9, 
+                "assigned": 509, 
+                "available": 35, 
+                "created": 39234, 
+                "deleted": 896, 
+                "editing": 253, 
+                "falsepositive": 47, 
+                "fixed": 145, 
+                "skipped": 280
+            }
+        }
+    ]
+
 ## Client API
 
-This API is used by the web front end. It is not accessible or useful for anything beyond the MapRoulette client. You need to be authenticated against the OSM OAuth interface for all API calls.
+This API is used by the web front end. It is not accessible or useful for anything beyond the MapRoulette client. You need to be authenticated against the OSM OAuth interface for all API calls. 
 
 All GET calls return JSON, or GeoJSON if the response is geo.
+
+***
+### List Users
+
+`GET /api/users` 
+
+#### Example response
+
+    [
+        {
+            "display_name": "Test User 0", 
+            "id": 0
+        }, 
+        {
+            "display_name": "Test User 1", 
+            "id": 1
+        }, 
+        {
+            "display_name": "Test User 2", 
+            "id": 2
+        }, 
+        {
+            "display_name": "Test User 3", 
+            "id": 3
+        }, 
+        {
+            "display_name": "Test User 4", 
+            "id": 4
+        }
+    ]
 
 ***
 ### List Challenges
@@ -319,15 +515,11 @@ Metadata on a challenge identified by `slug`
     }
 
 ***
-### Statistics
+### Get summary total / available for a Challenge
 
-The various statistics endpoints are used by the User / Challenge / Overall statistics views, as well as on the main interface to provide a quick total / unfixed count for challenges.
+`GET /api/challenge/<slug>/summary`
 
-All statistics endpoint can be parametrized with a time slice in the form `?start=YYYYMMDDHHMM&end=YYYYMMDDHHMM`, where the end timestamp is optional (if omitted, the currrent UTC time will be used) and the hours and minutes are optional (if omitted, 00:00 will be used.) Note that everything is stored as UTC times, so that is what you should input.
-
-`GET /api/stats/challenge/<slug>/summary` 
-
-Summary statistics about a challenge identified by `slug`
+Summary statistics about a challenge identified by `slug`, to display total / available counts in the main MapRoulette UI
 
 #### Example Response
 
@@ -337,183 +529,6 @@ Summary statistics about a challenge identified by `slug`
     }
 
 ***
-
-`GET /api/stats`
-
-Overall breakdown of task statuses.
-
-`GET /api/stats/user/<user_id>`
-
-Breakdown of task statuses for one user.
-
-`GET /api/stats/challenge/<challenge_id>`
-
-Breakdown of task statuses for one challenge.
-
-#### Example Response
-
-    {
-        "alreadyfixed": 6, 
-        "assigned": 377, 
-        "available": 106, 
-        "created": 157983, 
-        "deleted": 4684, 
-        "editing": 176, 
-        "falsepositive": 73, 
-        "fixed": 80, 
-        "skipped": 170
-    }
-
-
-`GET /api/stats/users`
-
-Overall breakdown of task statuses by user.
-
-`GET /api/stats/challenge/<challenge_slug>/users`
-
-Breakdown of task statuses by user for one challenge.
-
-#### Example Response
-
-    [
-        {
-            "User 1": {
-                "assigned": 33, 
-                "editing": 11, 
-                "falsepositive": 13, 
-                "skipped": 24
-            }
-        }, 
-        {
-            "User 4": {
-                "alreadyfixed": 1, 
-                "assigned": 21, 
-                "editing": 5, 
-                "falsepositive": 2, 
-                "fixed": 1, 
-                "skipped": 9
-            }
-        }, 
-        {
-            "User 9": {
-                "assigned": 1, 
-                "editing": 1
-            }
-        }, 
-        {
-            "User 10": {
-                "assigned": 1, 
-                "editing": 3, 
-                "fixed": 3
-            }
-        }
-    ]
-
-`GET /api/stats/history`
-
-Overall breakdown of task statuses by day.
-
-`GET /api/stats/user/<user_id>/history`
-
-Breakdown of task statuses by day for one user.
-
-`GET /api/stats/challenge/<challenge_slug>/history`
-
-Breakdown of task statuses by day for one challenge.
-
-
-#### Example Response
-
-
-    [
-        {
-            "2014-04-08T00:00:00": {
-                "alreadyfixed": 17, 
-                "assigned": 322, 
-                "created": 46112, 
-                "editing": 146, 
-                "falsepositive": 155, 
-                "fixed": 47, 
-                "skipped": 47
-            }
-        }, 
-        {
-            "2014-04-09T00:00:00": {
-                "alreadyfixed": 4, 
-                "assigned": 430, 
-                "available": 76, 
-                "created": 1038, 
-                "deleted": 1085, 
-                "editing": 76, 
-                "falsepositive": 27, 
-                "fixed": 14, 
-                "skipped": 362
-            }
-        }, 
-        {
-            "2014-04-10T00:00:00": {
-                "alreadyfixed": 9, 
-                "assigned": 509, 
-                "available": 35, 
-                "created": 39234, 
-                "deleted": 896, 
-                "editing": 253, 
-                "falsepositive": 47, 
-                "fixed": 145, 
-                "skipped": 280
-            }
-        }
-    ]
-
-`GET /api/stats/challenges`
-
-Breakdown of task statuses by challenge.
-
-`GET /api/stats/user/<user_id>/challenges`
-
-Breakdown of task statuses by user and challenge.
-
-#### Example Response
-
-    [
-        {
-            "null": {
-                "assigned": 6, 
-                "editing": 4
-            }
-        }, 
-        {
-            "badrampangles": {
-                "falsepositive": 2
-            }
-        }, 
-        {
-            "conn": {
-                "assigned": 3, 
-                "editing": 4, 
-                "skipped": 6
-            }
-        }, 
-        {
-            "missingroundabout": {
-                "assigned": 1, 
-                "editing": 1, 
-                "fixed": 1
-            }
-        }, 
-        {
-            "missingroundabouttest": {
-                "alreadyfixed": 1, 
-                "assigned": 2, 
-                "editing": 1, 
-                "skipped": 3
-            }
-        }
-    ]
-
-
-***
-
 ### Get Challenge Polygon
 
 `GET /api/challenge/<slug>/polygon` 
