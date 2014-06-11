@@ -70,29 +70,24 @@ Set up the virtual environment and activate it:
 
 ### Setting up MapRoulette itself
 
-Clone the repo:
+#### Clone the repo
 
     git clone https://github.com/osmlab/maproulette.git
 
-Install the python requirements:
+#### Install the python requirements
 
     cd maproulette/
     pip install -r requirements.txt
 
 Wait for things to be downloaded, compiled and moved into place. There will be warnings, but the process should end with a confirmation that a bunch of python modules were installed.
 
-Ensure that maproulette will be accessible to python:
+#### Add MapRoulette to the Virtual Environment
+Ensure that the maproulette namespace will be accessible to the virtualenv:
 
     add2virtualenv .
 
-Generate a Flask application secret:
-
-    python bin/make_secret.py
-
-Have a look at the configuration defaults at `maproulette/config/__init__.py` and adapt as needed. In particular:
-
-* Set an application secret unique to your instance
-* Ensure that the DEFAULT_CHALLENGE exists.
+#### Configuration files
+Have a look at the configuration defaults at `maproulette/config/__init__.py` and adapt as needed. In particular, ensure that the DEFAULT_CHALLENGE exists (or will exist).
 
 Some of the configuration parameters are sensitive and are not included in the repository. They are loaded from an external file you need to create. It needs to contain a dict with the relevant OAuth parameters, and the secret key for the application. Use this as a template:
 
@@ -112,14 +107,29 @@ Then, create an environment variable `MAPROULETTE_SECRET_SETTINGS` to point to t
 
     export MAPROULETTE_SECRET_SETTINGS='/path/to/maproulette-dev-secrets.py'
 
+#### Create the database and mock data
 Now we're ready to generate the database tables from the model:
 
     python manage.py create_db
 
-If you're developing, you may want to load some test challenges and tasks:
+You may want to load some mock challenges and tasks:
 
     python manage.py create_testdata
 
+#### Compile the client Javascript
+The last step is to compile the client Javascript from the [React JSX](http://facebook.github.io/react/docs/jsx-in-depth.html). For this you need `react-tools` which is installed using [npm](https://www.npmjs.org/). _This step is optional if you will not be working on the client, having the Javascript available is strictly not necessary._ 
+
+    npm install -g react-tools
+
+Then, you can either compile the JSX file once so as to have it available to the client:
+
+    cat /path/to/maproulette/jsx/maproulette.js | jsx > /path/to/maproulette/maproulette/static/js/maproulette.js
+
+If you want to work on the client, you will probably want to make use of the watch mode that `jsx` offers, so any change to the JSX file is picked up and the Javascript file recompiled: 
+
+    jsx --watch /path/to/maproulette/jsx /path/to/maproulette/maproulette/static/js
+
+#### Run the server
 Finally, run the server:
 
     python manage.py runserver
