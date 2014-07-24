@@ -108,7 +108,7 @@ The payload for this endpoint is a JSON representation of the new or updated tas
 
 The  properties that can be set on a task are: 
 
-* **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid` property.
+* **geometries** - the task geometries as GeoJSON. If the task geometries represent OSM objects, the OSM id should be in the geometry's `osmid` property. MapRoulette will then attempt to pre-select the appropriate ways and nodes in iD or JOSM. We will assume that a line feature maps to an OSM way, and a point feature to an OSM node.
 * **instruction** - The instruction text that is displayed when the task is loaded. Usually, this is set at Challenge level, but it can be overridden for individual tasks. 
 * **status** - The task status.
 
