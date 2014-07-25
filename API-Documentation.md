@@ -6,13 +6,15 @@ This API is used by Challenge providers to update their challenges and their tas
 
 **Please read carefully if you are a challenge administrator!**
 
-The MapRoulette API will be switching to using **POST for creating objects**, and **PUT for updating existing objects**. This affects both the challenge and task administration endpoints. 
+The MapRoulette API will be switching to using **POST for creating objects**, and **PUT for updating existing objects**. This affects both the challenge and task administration endpoints.
+
+This switch will happen on July 27. 
 
 Until now, updating and creating objects could be done in one PUT request. This is both poor RESTful practice and bad for API performance. So going forward, you will need to distinguish between POSTing new challenges / tasks and PUTting updates to existing challenges and tasks. 
 
 If you attempt to POST an update to an existing task or challenge, the API will return a HTTP 400 response. If you attempt to PUT a new task or challenge, the API will return a HTTP 404 response.
 
-These changes are already implemented on dev.maproulette.org and will be going live on maproulette.org soon.
+These changes are already implemented on dev.maproulette.org so you can test your adapted challenge loader code there.
 
 ***
 ### Bulk List Task Statuses 
@@ -53,9 +55,13 @@ Common statuses are:
 *** 
 ### Create or update challenge
 
+`POST /api/admin/challenge/<slug>` 
+
+Creates a challenge
+
 `PUT /api/admin/challenge/<slug>`
 
-Creates or updates challenge.
+Updates a challenge.
 
 #### Payload
 
@@ -73,9 +79,9 @@ Here is an example:
 
 It is usually a bad idea to make a challenge active upon creating it, because it will not yet have any tasks. A typical challenge creation cycle would be:
 
-1. Post the challenge creation, omitting `"active": true`
+1. POST the challenge creation, omitting `"active": true`
 2. Post some tasks to the challenge
-3. Post an update to the challenge, setting `active` to `true`. 
+3. PUT an update to the challenge, setting `active` to `true`. 
 
 If you update, supply only the properties you want to change. For example, if you want to deactivate a challenge, do:
 
@@ -98,9 +104,13 @@ If you update, supply only the properties you want to change. For example, if yo
 ***
 ### Create or update a task 
 
+`POST /api/admin/challenge/<slug>/task/<task_identifier>` 
+
+Creates a single task.
+
 `PUT /api/admin/challenge/<slug>/task/<task_identifier>` 
 
-Updates the properties of a single task, or creates it if it does not exist
+Updates the properties of a single task.
 
 #### Payload
 
@@ -155,9 +165,13 @@ This would be the payload for closing a task because the problem no longer exist
 ***
 ### Update multiple tasks at once 
 
+`POST /api/admin/challenge/<slug>/tasks`
+
+Creates one or more tasks.
+
 `PUT /api/admin/challenge/<slug>/tasks` 
 
-Updates the properties of one or more tasks, or creates them if they do not exist.
+Updates the properties of one or more tasks.
 
 The API will accept at most 5000 task updates for a single request.
 
