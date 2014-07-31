@@ -31,8 +31,9 @@ Common statuses are:
 #### Responses
 
 HTTP Status Code | What happened | Response Body
-200 | OK | See example below
-404 | Not Found | See example below
+-----------------|---------------|--------------
+200              |OK             |See example below
+404              |Not Found      |See example below
 
 #### Example Response
 
