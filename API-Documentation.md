@@ -28,7 +28,15 @@ Common statuses are:
 * **skipped** - The task has been skipped (looked at, but not fixed) by a MapRoulette user. _This status can only be set from within MapRoulette_
 * **deleted** - The task is deleted because the problem disappeared outside of MapRoulette. 
 
+#### Responses
+
+HTTP Status Code | What happened | Response Body
+200 | OK | See example below
+404 | Not Found | See example below
+
 #### Example Response
+
+This is a typical response for a valid `slug` that has tasks:
 
     [
       {
@@ -49,6 +57,12 @@ Common statuses are:
       }
     ]
 
+This is a typical response for a `slug` that does not exist:
+
+    {
+        "message": "Not Found. You have requested this URI [/api/challenge/martijntest] but did you mean /api/challenge/<slug>/task/<identifier>/geometries or /api/challenge/<slug>/task or /api/challenge/<string:challenge_slug>/summary ?", 
+        "status": 404
+    }
 
 *** 
 ### Create or update challenge
