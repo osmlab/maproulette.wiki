@@ -651,7 +651,7 @@ identified by `slug`
 ***
 ### Update a task
 
-`POST /api/challenge/<slug>/task/<task_identifier>` 
+`PUT /api/challenge/<slug>/task/<task_identifier>` 
 
 Update the task identified by `task_id` for the challenge identified by `slug`.
 
