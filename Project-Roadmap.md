@@ -1,10 +1,10 @@
-## 2.0
-* Multiple Challenges
-* Location Based Challenge Search
-* "Sticky" location based task search
-* Challenge "levels"
-* JSON based API
-* Public API for challenge updates
+## 2.0 RELEASED
+* Multiple Challenges DONE
+* Location Based Challenge Search DONE
+* "Sticky" location based task search DONE
+* Challenge "levels" DONE
+* JSON based API DONE
+* Public API for challenge updates DONE
 
 ## 2.1
 * Challenge "Templates/Types"
