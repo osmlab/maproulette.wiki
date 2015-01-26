@@ -2,18 +2,6 @@
 
 This API is used by Challenge providers to update their challenges and their task queue. On MapRoulette.org, this API is accessible from localhost only, so you need an SSH tunnel into the MapRoulette server to access it. Contact the authors at maproulette@maproulette.org to learn more.
 
-### Recent Changes ###
-
-**Please read carefully if you are a challenge administrator!**
-
-The MapRoulette API has switched to using **POST for creating objects**, and **PUT for updating existing objects**. This affects both the challenge and task administration endpoints.
-
-Before, updating and creating objects could be done in one PUT request. This is both poor RESTful practice and bad for API performance. So going forward, you will need to distinguish between POSTing new challenges / tasks and PUTting updates to existing challenges and tasks. 
-
-If you attempt to POST an update to an existing task or challenge, the API will return a HTTP 400 response. If you attempt to PUT a new task or challenge, the API will return a HTTP 404 response.
-
-This change has gone live on MapRoulette.org on July 29.
-
 ***
 ### Bulk List Task Statuses 
 
