@@ -76,10 +76,10 @@ The fabric commands need to run as a user who has sudo permissions. You could al
 Using the above terms, create a configuration file that contains the
 correct values. Provided below is a sample
 
-   host = myhost.example.com
-   user = someuser
-   instance = myinstance.example.com
-   setting = dev
+    host = myhost.example.com
+    user = someuser
+    instance = myinstance.example.com
+    setting = dev
 
 ### Use fabric to set up the system
 
