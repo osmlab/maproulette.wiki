@@ -54,7 +54,7 @@ explanation as well.
   your username, then clicking on OAuth settings, then "Register your
   application"
 
- DEFAULT CHALLENGE** - This is the challenge slug of the default
+**DEFAULT CHALLENGE** - This is the challenge slug of the default
  challenge. If you are using the test data, you can safely leave this
  as "test1"
 
