@@ -6,23 +6,9 @@ First we need to set up system level dependencies. This is different for Linux a
 
 ### Linux
 
-On a fresh Ubuntu 12.04 LTS (also successfully tested on 13.04 and 13.10):
+On a fresh Ubuntu 14.04 LTS (also successfully tested on 13.04 and 13.10):
 
     sudo apt-get install software-properties-common python-software-properties postgresql-server-dev-all python-dev git virtualenvwrapper postgresql-client
-
-Also make sure you have Postgis 2.0+. Ubuntu does not offer Postgis 2.0+ yet as part of their packages, see [here](http://trac.osgeo.org/postgis/wiki/UsersWikiInstall) for guidance. In short:
-
-    sudo apt-get install autoconf libtool libxml2-dev libgeos-dev libproj-dev libgdal-dev
-    wget http://download.osgeo.org/postgis/source/postgis-2.x.x.tar.gz
-    tar zxvf postgis-2.x.x.tar.gz
-    cd postgis-2.x.x
-    ./autogen.sh
-    ./configure
-    make && make install
-
-The above tested on Ubuntu 13.10 only. 
-
-If you want to install the latest PostgreSQL and PostGIS from packages for a non-LTS version of Ubuntu, [this](http://askubuntu.com/a/289388/23679) may help.
 
 ### OSX
 
@@ -87,25 +73,17 @@ Ensure that the maproulette namespace will be accessible to the virtualenv:
     add2virtualenv .
 
 #### Configuration files
-Have a look at the configuration defaults at `maproulette/config/__init__.py` and adapt as needed. In particular, ensure that the DEFAULT_CHALLENGE exists (or will exist).
+MapRoulette reads some of its configuration from an external configuration file. In a local test environment, it will look for a `config.py` file in `~/.maproulette`
 
-Some of the configuration parameters are sensitive and are not included in the repository. They are loaded from an external file you need to create. It needs to contain a dict with the relevant OAuth parameters, and the secret key for the application. Use this as a template:
+Create a new directory `~/.maproulette`:
 
-    SECRET_KEY = 'INSERT APPLICATION SECRET HERE'
+    mkdir ~/.maproulette
 
-    OSM = {
-        'base_url': 'http://www.openstreetmap.org/api/0.6/',
-        'request_token_url':
-        'https://www.openstreetmap.org/oauth/request_token',
-        'access_token_url': 'https://www.openstreetmap.org/oauth/access_token',
-        'authorize_url': 'https://www.openstreetmap.org/oauth/authorize',
-        'consumer_key': 'INSERT CONSUMER KEY HERE',
-        'consumer_secret': 'INSERT CONSUMER SECRET HERE'
-    }
+Then copy the example config file to there, renaming it to `config.py`:
 
-Then, create an environment variable `MAPROULETTE_SECRET_SETTINGS` to point to this file:
+    cp config_example.py ~/.maproulette/config.py
 
-    export MAPROULETTE_SECRET_SETTINGS='/path/to/maproulette-dev-secrets.py'
+Open that file and change where it says `CHANGE THIS`. Save.
 
 #### Create the database and mock data
 Now we're ready to generate the database tables from the model:
