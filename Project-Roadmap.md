@@ -1,3 +1,5 @@
+**This document is deprecated. We are working on a total overhaul of the MapRoulette application and API.**
+
 ## 2.0 RELEASED
 * Multiple Challenges DONE
 * Location Based Challenge Search DONE
