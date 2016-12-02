@@ -1,3 +1,5 @@
+### This documentation is for MapRoulette 1 which is no longer active. Please see the [MapRoulette 2 API documentation](http://maproulette.org:8000) for up to date documentation.
+
 ## Challenge Administration API
 
 This API is used by Challenge providers to update their challenges and their task queue. On MapRoulette.org, this API is accessible from localhost only, so you need an SSH tunnel into the MapRoulette server to access it. Contact the authors at maproulette@maproulette.org to learn more.
