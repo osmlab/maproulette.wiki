@@ -60,17 +60,12 @@ Set up the virtual environment and activate it:
 
     git clone https://github.com/osmlab/maproulette.git
 
-#### Install the python requirements
+#### Install MapRoulette in the virtual environment
 
     cd maproulette/
-    pip install -r requirements.txt
+    pip install --editable .
 
 Wait for things to be downloaded, compiled and moved into place. There will be warnings, but the process should end with a confirmation that a bunch of python modules were installed.
-
-#### Add MapRoulette to the Virtual Environment
-Ensure that the maproulette namespace will be accessible to the virtualenv:
-
-    add2virtualenv .
 
 #### Configuration files
 MapRoulette reads some of its configuration from an external configuration file. In a local test environment, it will look for a `config.py` file in `~/.maproulette`
@@ -85,14 +80,19 @@ Then copy the example config file to there, renaming it to `config.py`:
 
 Open that file and change where it says `CHANGE THIS`. Save.
 
+#### Let Flask cli know about MapRoulette
+
+    export FLASK_APP=maproulette
+    export FLASK_DEBUG=true
+
 #### Create the database and mock data
 Now we're ready to generate the database tables from the model:
 
-    python manage.py create_db
+    flask createdb
 
 You may want to load some mock challenges and tasks:
 
-    python manage.py create_testdata
+    flask createtestdata
 
 #### Compile the client Javascript
 The last step is to compile the client Javascript from the [React JSX](http://facebook.github.io/react/docs/jsx-in-depth.html). For this you need `react-tools` which is installed using [npm](https://www.npmjs.org/). _This step is optional if you will not be working on the client, having the Javascript available is strictly not necessary._ 
@@ -110,13 +110,18 @@ If you want to work on the client, you will probably want to make use of the wat
 #### Run the server
 Finally, run the server:
 
-    python manage.py runserver
+    flask run
 
 At this point you should see:
 
-* Running on http://0.0.0.0:5000/
-* Restarting with reloader
+```
+ * Serving Flask app "maproulette"
+ * Forcing debug mode on
+ * Running on http://127.0.0.1:5000/ (Press CTRL+C to quit)
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger pin code: 306-242-102
+```
 
 And you should have a MapRoulette instance at [http://localhost:5000/](http://localhost:5000/)
-
 
