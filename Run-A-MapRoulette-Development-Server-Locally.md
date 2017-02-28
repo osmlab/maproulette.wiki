@@ -22,8 +22,6 @@ For easy access to the PostgreSQL related command line tools, add the following 
 
 ### Setting up the database
 
-Next we need to make sure we have our MapRoulette database instance set up. MapRoulette uses PostgreSQL through the  [http://www.sqlalchemy.org](SQLAlchemy) ORM and the [https://geoalchemy-2.readthedocs.org/en/latest/](GeoAlchemy2) spatial ORM. Unfortunately, GeoAlchemy2 only supports PostgreSQL / PostGIS, so we need to rely on that.
-
 As the `postgres` user:
 
     createuser -s -P osm
@@ -108,6 +106,7 @@ If you want to work on the client, you will probably want to make use of the wat
     jsx --watch /path/to/maproulette/jsx /path/to/maproulette/maproulette/static/js
 
 #### Run the server
+
 Finally, run the server:
 
     flask run
