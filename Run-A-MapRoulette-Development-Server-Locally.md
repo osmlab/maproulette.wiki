@@ -1,3 +1,6 @@
+# This guide is for MapRoulette 1 and no longer applicable.
+We are currently at MapRoulette 3 :)
+
 This guide walks you through manually setting up MapRoulette on your local machine for development. If you want to deploy a server for testing or production, please see the [deployment documentation](https://github.com/osmlab/maproulette/wiki/Maproulette-Instance-Quickstart-Guide)
 
 ## Dependencies
